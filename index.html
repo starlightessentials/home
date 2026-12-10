@@ -237,7 +237,7 @@ footer a:hover{color:var(--gold-soft)}
       var m=new Date().getMonth();
       var season=(m>=2&&m<=4)?"spring":(m>=5&&m<=7)?"summer":(m>=8&&m<=10)?"autumn":"winter";
       var html="";
-      trios[season].forEach(function(p){
+      trios[season].slice().sort(function(a,b){ return a[1].localeCompare(b[1]); }).forEach(function(p){
         html+='<figure><a href="https://library.starlightessentials.shop/'+p[0]+'.html"><img src="assets/plant-'+p[0]+'.jpg" alt="'+p[1]+'"></a><figcaption><a href="https://library.starlightessentials.shop/'+p[0]+'.html">'+p[1]+'</a><span>'+p[2]+'</span></figcaption></figure>';
       });
       document.getElementById("culinary-plants").innerHTML=html;
