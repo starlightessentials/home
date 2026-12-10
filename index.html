@@ -225,20 +225,24 @@ footer a:hover{color:var(--gold-soft)}
       </figure>
     </div>
     <h3 class="door">Culinary</h3>
-    <div class="plants">
-      <figure>
-        <a href="https://library.starlightessentials.shop/tomato.html"><img src="assets/plant-tomato.jpg" alt="Tomato"></a>
-        <figcaption><a href="https://library.starlightessentials.shop/tomato.html">Tomato</a><span>A fruit eaten as a vegetable. Kin to peppers, potatoes, and eggplants.</span></figcaption>
-      </figure>
-      <figure>
-        <a href="https://library.starlightessentials.shop/avocado.html"><img src="assets/plant-avocado.jpg" alt="Avocado"></a>
-        <figcaption><a href="https://library.starlightessentials.shop/avocado.html">Avocado</a><span>A rich, buttery fruit from a frost-tender evergreen tree.</span></figcaption>
-      </figure>
-      <figure>
-        <a href="https://library.starlightessentials.shop/onion.html"><img src="assets/plant-onion.jpg" alt="Onion"></a>
-        <figcaption><a href="https://library.starlightessentials.shop/onion.html">Onion</a><span>Grown for more than 5,000 years. A base flavor in nearly every cuisine on earth.</span></figcaption>
-      </figure>
-    </div>
+    <div class="plants" id="culinary-plants"></div>
+    <script>
+    (function(){
+      var trios={
+        winter:[["lemon","Lemon","A bright citrus fruit rich in vitamin C, used fresh for its juice and zest."],["ginger","Ginger","A warming rhizome used fresh or dried in food and tea."],["turmeric","Turmeric","A golden rhizome used to color and flavor food, long used in traditional remedies."]],
+        spring:[["strawberry","Strawberry","A sweet spring fruit, eaten fresh or made into jam."],["asparagus","Asparagus","Tender spring spears, one of the first vegetables of the season."],["carrot","Carrot","A sweet orange root, eaten raw or cooked."]],
+        summer:[["tomato","Tomato","A fruit eaten as a vegetable. Kin to peppers, potatoes, and eggplants."],["basil","Basil","A fragrant summer herb, the heart of pesto and fresh tomato dishes."],["cucumber","Cucumber","A cool, crisp summer fruit eaten fresh in salads."]],
+        autumn:[["pumpkin","Pumpkin","A large autumn squash, roasted, baked, or made into pie."],["apple","Apple","A crisp autumn fruit, eaten fresh or baked."],["cinnamon","Cinnamon","A warm spice from tree bark, used in baking and drinks."]]
+      };
+      var m=new Date().getMonth();
+      var season=(m>=2&&m<=4)?"spring":(m>=5&&m<=7)?"summer":(m>=8&&m<=10)?"autumn":"winter";
+      var html="";
+      trios[season].forEach(function(p){
+        html+='<figure><a href="https://library.starlightessentials.shop/'+p[0]+'.html"><img src="assets/plant-'+p[0]+'.jpg" alt="'+p[1]+'"></a><figcaption><a href="https://library.starlightessentials.shop/'+p[0]+'.html">'+p[1]+'</a><span>'+p[2]+'</span></figcaption></figure>';
+      });
+      document.getElementById("culinary-plants").innerHTML=html;
+    })();
+    </script>
     <div class="moment">
       <p class="tag">Plant of the moment</p>
       <p>Sweet olive smells of apricot and honey — and bears no olives at all. <a href="https://library.starlightessentials.shop/sweet-olive.html">Read why →</a></p>
