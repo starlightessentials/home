@@ -234,10 +234,23 @@ footer a:hover{color:var(--gold-soft)}
         summer:[["tomato","Tomato","A fruit eaten as a vegetable. Kin to peppers, potatoes, and eggplants."],["basil","Basil","A fragrant summer herb, the heart of pesto and fresh tomato dishes."],["cucumber","Cucumber","A cool, crisp summer fruit eaten fresh in salads."]],
         autumn:[["pumpkin","Pumpkin","A large autumn squash, roasted, baked, or made into pie."],["apple","Apple","A crisp autumn fruit, eaten fresh or baked."],["cinnamon","Cinnamon","A warm spice from tree bark, used in baking and drinks."]]
       };
+      // No plant appears in two sets of three on this page (2026-12-10):
+      // the seasonal trio is checked against the two standing trios above
+      // (Plants behind our products; Ornamental), and a seasonal alternate
+      // steps in if a pick ever collides.
+      var shown={"calendula":1,"rosemary":1,"jojoba":1,"pothos":1,"snake-plant":1,"peace-lily":1};
+      var alternates={
+        winter:[["onion","Onion","A kitchen staple, cooked into almost everything."]],
+        spring:[["garlic","Garlic","Pungent bulbs used to flavor food around the world."]],
+        summer:[["avocado","Avocado","A creamy fruit eaten fresh in salads and spreads."]],
+        autumn:[["onion","Onion","A kitchen staple, cooked into almost everything."]]
+      };
       var m=new Date().getMonth();
       var season=(m>=2&&m<=4)?"spring":(m>=5&&m<=7)?"summer":(m>=8&&m<=10)?"autumn":"winter";
+      var picked=trios[season].filter(function(p){ return !shown[p[0]]; });
+      alternates[season].forEach(function(p){ if(picked.length<3 && !shown[p[0]]) picked.push(p); });
       var html="";
-      trios[season].slice().sort(function(a,b){ return a[1].localeCompare(b[1]); }).forEach(function(p){
+      picked.slice().sort(function(a,b){ return a[1].localeCompare(b[1]); }).forEach(function(p){
         html+='<figure><a href="https://library.starlightessentials.shop/'+p[0]+'.html"><img src="assets/plant-'+p[0]+'.jpg" alt="'+p[1]+'"></a><figcaption><a href="https://library.starlightessentials.shop/'+p[0]+'.html">'+p[1]+'</a><span>'+p[2]+'</span></figcaption></figure>';
       });
       document.getElementById("culinary-plants").innerHTML=html;
